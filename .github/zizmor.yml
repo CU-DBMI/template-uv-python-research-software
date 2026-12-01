@@ -3,3 +3,12 @@ rules:
     config:
       policies:
         "*": ref-pin
+  dependabot-cooldown:
+    config:
+      # This repo intentionally uses a graduated cooldown (patch: 3 days,
+      # minor: 7 days, major: 14 days) for the "uv" python-packages group in
+      # .github/dependabot.yml. zizmor's dependabot-cooldown audit otherwise
+      # requires >= 7 days for every cooldown setting (including
+      # semver-patch-days), which would flag that intentional 3-day patch
+      # cooldown. Lower the audit's accepted minimum to match.
+      days: 3
