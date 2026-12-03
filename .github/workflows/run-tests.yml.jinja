@@ -27,9 +27,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
       # use prek for speedy precommit results
-      - uses: j178/prek-action@v3.1.0
+      - uses: j178/prek-action@v3.1.2
       # run pre-commit ci lite for automated fixes
       - uses: pre-commit-ci/lite-action@v1.2.0
         if: ${{ !cancelled() }}
@@ -52,7 +52,7 @@ jobs:
         with:
           python-version: ${{ matrix.python_version }}
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
 {% endraw %}
 {% if use_rust %}
       - name: Rust setup
